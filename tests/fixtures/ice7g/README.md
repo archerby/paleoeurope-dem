@@ -5,7 +5,10 @@ The open-demo GIA pipeline mirrors production by using two matrices per epoch:
 - ICE-6G for bedrock (GIA) correction
 - ICE-7G for ice thickness (`stgit`)
 
-For redistribution/size reasons, `ICE7G_fixture.nc` may be generated locally.
+`ICE7G_fixture.nc` is **not redistributed** with this repository: the
+ICE-7G_NA model files (Roy & Peltier) carry no redistribution licence.  Tests
+that need it skip until you generate it locally from files downloaded from the
+model authors.  The generated file is git-ignored; do not commit it.
 
 ## Generate
 

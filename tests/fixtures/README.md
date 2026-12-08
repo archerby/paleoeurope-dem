@@ -1,7 +1,8 @@
 # Test Fixtures — Real Data Subsets
 
-These files are **committed to git** and provide a reproducible, real-data
-baseline for the pipeline test suite.  No download is needed to run `pytest`.
+The FABDEM, GEBCO and EGM2008 subsets below are **committed to git** and
+provide a reproducible, real-data baseline for the pipeline test suite.
+The ICE-6G_C / ICE-7G_NA subsets are not redistributed (see below).
 
 ## Provenance
 
@@ -10,7 +11,19 @@ baseline for the pipeline test suite.  No download is needed to run `pytest`.
 | `fabdem/N62E006_FABDEM_V1-2_fixture.tif` | Hawker et al. (2022) doi:10.5194/essd-14-4677-2022 | CC BY 4.0 | N62E006_FABDEM_V1-2.tif — full 1°×1° tile, 3600×3600 px |
 | `gebco/GEBCO_2024_fixture.tif` | GEBCO Compilation Group (2024) doi:10.5285/1c44ce99-… | CC0 | Regional GeoTIFF, clipped to full 1° tile |
 | `egm2008/egm2008_fixture.tif` | Pavlis et al. (2012) doi:10.1029/2011JB008916 | Public Domain | us_nga_egm08_25.tif, clipped |
-| `ice6g/ICE6G_fixture.nc` | Peltier et al. (2015) doi:10.1002/2014JB011176 | Cite | I6_C.VM5a_10min.{0..21}.nc, 43 epochs 0–21 ka |
+| `ice6g/ICE6G_fixture.nc` *(not redistributed — generate locally)* | Peltier et al. (2015) doi:10.1002/2014JB011176 | No redistribution licence | I6_C.VM5a_10min.{0..21}.nc, 43 epochs 0–21 ka |
+
+## ICE-6G_C / ICE-7G_NA subsets — not redistributed
+
+`ice6g/ICE6G_fixture.nc` and `ice7g/ICE7G_fixture.nc` are **not** in this
+repository: the ICE-6G_C and ICE-7G_NA model files (W. R. Peltier and
+co-authors) carry no redistribution licence.  Tests that need them skip
+with an explanatory reason.  To run those tests, download the model files
+from the model authors (ICE-6G_C: Peltier et al. 2015,
+doi:10.1002/2014JB011176; ICE-7G_NA: Roy & Peltier 2017, 2018), point
+`ICE6G_DIR` / `ICE7G_DIR` in `scripts/prepare_test_fixtures.py` at them and
+run `python scripts/prepare_test_fixtures.py`.  The generated files are
+git-ignored; do not commit them.
 
 ## Coverage
 
@@ -31,5 +44,5 @@ python scripts/prepare_test_fixtures.py --force
 ```
 
 Source data must be available at the local paths listed at the top of that
-script.  The fixtures directory is **tracked by git** (`tests/fixtures/`
-is NOT in `.gitignore`).
+script.  The fixtures directory is **tracked by git**, except the
+ICE-6G_C / ICE-7G_NA `*.nc` subsets, which are git-ignored.

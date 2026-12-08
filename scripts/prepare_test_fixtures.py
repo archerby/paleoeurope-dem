@@ -13,7 +13,8 @@ Source data (local, not redistributed via git)
   ICE-6G   : /home/pp/paleo_project/data/raw/ICE6G/          (cite only)
     ICE-7G   : /home/pp/paleo_project/data/raw/ICE7G/          (cite only)
 
-Output (committed to git)
+Output (FABDEM/GEBCO/EGM2008 committed to git; the ICE-6G_C / ICE-7G_NA
+subsets are NOT redistributed — they are git-ignored and stay local)
 -----------------------------------------
 tests/fixtures/
 ├── README.md                  ← provenance + attributions
@@ -391,8 +392,10 @@ def _write_readme() -> None:
     n_epochs = len(ICE6G_EPOCHS)
     content = f"""# Test Fixtures — Real Data Subsets
 
-These files are **committed to git** and provide a reproducible, real-data
-baseline for the pipeline test suite.  No download is needed to run `pytest`.
+The FABDEM, GEBCO and EGM2008 subsets below are **committed to git** and
+provide a reproducible, real-data baseline for the pipeline test suite.
+The ICE-6G_C / ICE-7G_NA subsets are not redistributed (no redistribution
+licence): they are generated locally by this script and git-ignored.
 
 ## Provenance
 
@@ -401,7 +404,7 @@ baseline for the pipeline test suite.  No download is needed to run `pytest`.
 | `fabdem/{FAB_SRC.stem}_fixture.tif` | Hawker et al. (2022) doi:10.5194/essd-14-4677-2022 | CC BY 4.0 | {FAB_SRC.name} — full 1°×1° tile, 3600×3600 px |
 | `gebco/GEBCO_2024_fixture.tif` | GEBCO Compilation Group (2024) doi:10.5285/1c44ce99-… | CC0 | Regional GeoTIFF, clipped to full 1° tile |
 | `egm2008/egm2008_fixture.tif` | Pavlis et al. (2012) doi:10.1029/2011JB008916 | Public Domain | us_nga_egm08_25.tif, clipped |
-| `ice6g/ICE6G_fixture.nc` | Peltier et al. (2015) doi:10.1002/2014JB011176 | Cite | I6_C.VM5a_10min.{{0..21}}.nc, {n_epochs} epochs 0–21 ka |
+| `ice6g/ICE6G_fixture.nc` | Peltier et al. (2015) doi:10.1002/2014JB011176 | No redistribution licence — local only | I6_C.VM5a_10min.{{0..21}}.nc, {n_epochs} epochs 0–21 ka |
 
 ## Coverage
 

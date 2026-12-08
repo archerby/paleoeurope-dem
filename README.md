@@ -47,6 +47,13 @@ python scripts/run_fusion.py --config configs/default.yml --tile-list tests/data
 
 Expected result: fused output tiles written to `data/output/synthetic/`.
 
+The real-data FABDEM, GEBCO and EGM2008 test subsets are committed under
+`tests/fixtures/`.  The ICE-6G_C / ICE-7G_NA subsets are **not redistributed**
+(the model files carry no redistribution licence); tests that need them skip.
+To run them, download the model files from the model authors and generate the
+subsets locally with `python scripts/prepare_test_fixtures.py` — see
+[tests/fixtures/README.md](tests/fixtures/README.md).
+
 ---
 
 ## Installation

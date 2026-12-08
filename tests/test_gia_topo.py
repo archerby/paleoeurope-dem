@@ -809,7 +809,11 @@ def test_north_sea_fixture_is_not_accepted_as_a_datum_source():
     """
     fixture = Path(__file__).parent / "fixtures" / "ice6g" / "ICE6G_fixture.nc"
     if not fixture.exists():
-        pytest.skip("ICE6G fixture not present")
+        pytest.skip(
+            "ICE-6G_C / ICE-7G_NA subsets are not redistributed; generate them "
+            "locally with scripts/prepare_test_fixtures.py from files downloaded "
+            "from the model authors"
+        )
     with xr.open_dataset(fixture) as ds:
         topo = ds["Topo"]
         topo_0 = topo.isel(time=0).values.astype(np.float64)

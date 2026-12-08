@@ -59,3 +59,8 @@ Thumbs.db
 # Distribution
 *.tar.gz
 *.whl
+
+# ICE-6G_C / ICE-7G_NA test subsets: no redistribution licence — generate locally,
+# never commit (scripts/prepare_test_fixtures.py)
+tests/fixtures/ice6g/*.nc
+tests/fixtures/ice7g/*.nc
